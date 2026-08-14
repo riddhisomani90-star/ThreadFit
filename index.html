@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThreadFit - Practical Tailoring Services</title>
+  
+  <!-- Google Fonts for Cursive Branding -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --terracotta: #C85A32;
+      --terracotta-dark: #8F3314;
+      --terracotta-light: #F4E8E1;
+      --cream: #FAF5EF;
+      --cream-card: #FFFFFF;
+      --text-dark: #2B231F;
+      --text-muted: #6E635C;
+      --border-color: #E8DDD3;
+      --accent-gold: #D9822B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.35s ease-in-out forwards;
+    }
+
+    .page.active {
+      display: flex;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      background-color: var(--cream-card);
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(163, 66, 31, 0.12);
+      border: 1px solid var(--border-color);
+    }
+
+    .p1-container {
+      max-width: 440px;
+      padding: 40px 32px;
+    }
+
+    .header { text-align: center; margin-bottom: 32px; }
+    .brand-name-p1 { font-size: 2.25rem; font-weight: 800; color: var(--terracotta); margin-bottom: 8px; }
+    .tagline { font-size: 0.95rem; color: var(--text-muted); line-height: 1.4; font-weight: 500; }
+
+    .tabs { display: flex; background-color: var(--cream); padding: 4px; border-radius: 12px; margin-bottom: 24px; }
+    .tab-btn { flex: 1; padding: 10px; border: none; background: none; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px; }
+    .tab-btn.active { background-color: var(--cream-card); color: var(--terracotta); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; background-color: var(--cream); color: var(--text-dark); outline: none; }
+    input:focus, textarea:focus { border-color: var(--terracotta); background-color: var(--cream-card); }
+
+    .submit-btn { width: 100%; padding: 14px; background-color: var(--terracotta); color: var(--cream); border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .submit-btn:hover { background-color: var(--terracotta-dark); }
+    .form-toggle-text { text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); }
+    .form-toggle-text a { color: var(--terracotta); font-weight: 700; cursor: pointer; }
+
+    .p2-container { max-width: 1100px; padding: 36px 40px; }
+    .p2-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; border-bottom: 2px solid var(--terracotta-light); padding-bottom: 20px; }
+    
+    .cursive-brand { font-family: 'Dancing Script', cursive; font-size: 3.8rem; font-weight: 700; color: var(--terracotta); line-height: 1; }
+    .cursive-sub { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--terracotta-dark); margin-top: 4px; }
+
+    .graphic-tailor-wrap {
+      width: 130px;
+      height: 130px;
+      background: var(--terracotta-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--terracotta);
+      box-shadow: 0 6px 16px rgba(200, 90, 50, 0.2);
+    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .service-card { background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EF 100%); border: 2px solid var(--border-color); border-top: 6px solid var(--terracotta); border-radius: 16px; padding: 24px 18px; display: flex; flex-direction: column; }
+    .card-title { font-size: 1.25rem; font-weight: 800; color: var(--terracotta-dark); text-transform: uppercase; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px dashed var(--terracotta); }
+
+    .service-buttons-list { display: flex; flex-direction: column; gap: 12px; }
+    .service-item-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .service-item-btn:hover {
+      border-color: var(--terracotta);
+      background-color: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      transform: translateX(3px);
+    }
+    .btn-arrow { font-size: 1rem; color: var(--terracotta); }
+
+    .p3-container { max-width: 800px; padding: 36px 40px; }
+    .p3-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    
+    .intro-box {
+      background-color: var(--terracotta-light);
+      border-left: 5px solid var(--terracotta);
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--terracotta-dark);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Fixed Image Frame Styling */
+    .service-img-wrap {
+      width: 100%;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      background-color: var(--terracotta-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .actions-row { display: flex; gap: 16px; align-items: center; margin-bottom: 28px; flex-wrap: wrap; }
+
+    .price-btn {
+      background-color: var(--terracotta-dark);
+      color: var(--cream);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      box-shadow: 0 4px 10px rgba(143, 51, 20, 0.2);
+    }
+
+    .basket-control-wrap { display: flex; align-items: center; }
+
+    .add-basket-btn {
+      background-color: var(--terracotta);
+      color: var(--cream);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .add-basket-btn:hover { background-color: var(--terracotta-dark); }
+
+    .counter-btn-group {
+      display: flex;
+      align-items: center;
+      background-color: var(--cream);
+      border: 2px solid var(--terracotta);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .counter-btn {
+      background-color: var(--terracotta);
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .counter-btn:hover { background-color: var(--terracotta-dark); }
+    .counter-num {
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+
+    .measurement-box-wrap label {
+      color: #333333; /* Light black text */
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .measurement-box-wrap textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .nav-back-btn {
+      background: none;
+      border: 1.5px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-back-btn:hover { background-color: var(--terracotta); color: var(--cream); }
+
+    @media (max-width: 650px) {
+      .p2-header { flex-direction: column-reverse; text-align: center; gap: 16px; }
+      .cursive-brand { font-size: 3rem; }
+      .cursive-sub { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: AUTH ================= -->
+  <div class="page active" id="page-1">
+    <div class="container p1-container">
+      <div class="header">
+        <h1 class="brand-name-p1">ThreadFit</h1>
+        <p class="tagline">Crafting Practical Routine , Delivering Essential Urgency ...</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="login-tab" onclick="switchTab('login')">Log In</button>
+        <button class="tab-btn" id="signup-tab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group" id="name-group" style="display: none;">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email or Phone Number</label>
+          <input type="text" id="email" placeholder="name@example.com or phone" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">Log In</button>
+      </form>
+
+      <p class="form-toggle-text" id="toggle-prompt">
+        Don't have an account? <a onclick="switchTab('signup')">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2: SERVICES CATALOG ================= -->
+  <div class="page" id="page-2">
+    <div class="container p2-container">
+      
+      <div class="p2-header">
+        <div class="p2-title-area">
+          <h1 class="cursive-brand">ThreadFit</h1>
+          <p class="cursive-sub">designed for speed</p>
+        </div>
+        
+        <!-- Top Right Happy Tailor Graphic -->
+        <div class="graphic-tailor-wrap">
+          <svg width="85" height="85" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="30" r="14" fill="#C85A32"/>
+            <path d="M42 27 Q50 20 58 27" stroke="#FAF5EF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 78 C26 52 74 52 74 78 V84 H26 V78 Z" fill="#C85A32"/>
+            <path d="M30 50 L18 68 M70 50 L82 68" stroke="#8F3314" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="20" cy="72" r="5" stroke="#FAF5EF" stroke-width="2"/>
+            <circle cx="28" cy="76" r="5" stroke="#FAF5EF" stroke-width="2"/>
+            <path d="M38 42 C38 52 62 52 62 42" stroke="#D9822B" stroke-width="3" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        
+        <!-- Card 1: Fitting -->
+        <div class="service-card">
+          <div class="card-title">📏 Fitting</div>
+          <div class="service-buttons-list">
+            <button class="service-item-btn" onclick="openPage3('fitting-stitch')">1. Fitting stitch <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('hook-fitting')">2. Hook fitting <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('zipper-fitting')">3. Zipper fitting <span class="btn-arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- Card 2: Stitching -->
+        <div class="service-card">
+          <div class="card-title">🪡 Stitching</div>
+          <div class="service-buttons-list">
+            <button class="service-item-btn" onclick="openPage3('blouse-stitching')">1. Blouse stitching <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('rajasthani-poshak')">2. Rajasthani poshak kurti <span class="btn-arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- Card 3: Adjustment -->
+        <div class="service-card">
+          <div class="card-title">✂️ Adjustment</div>
+          <div class="service-buttons-list">
+            <button class="service-item-btn" onclick="openPage3('waistline-adjustment')">1. Waistline Adjustment <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('lower-adjustment')">2. Lower/Pant Length <span class="btn-arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- Card 4: Touch Up -->
+        <div class="service-card">
+          <div class="card-title">✨ Touch Up</div>
+          <div class="service-buttons-list">
+            <button class="service-item-btn" onclick="openPage3('dry-cleaning')">1. Dry cleaning <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('heavy-ironing')">2. Heavy ironing <span class="btn-arrow">→</span></button>
+            <button class="service-item-btn" onclick="openPage3('creasing')">3. Creasing <span class="btn-arrow">→</span></button>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align: right;">
+        <button class="nav-back-btn" onclick="navigateToPage('page-1')">← Log Out</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= PAGE 3: DYNAMIC SERVICE DETAILS ================= -->
+  <div class="page" id="page-3">
+    <div class="container p3-container">
+      
+      <div class="p3-header">
+        <h2 id="p3-service-title" style="color: var(--terracotta-dark); font-size: 1.8rem;">Service Detail</h2>
+        <button class="nav-back-btn" onclick="navigateToPage('page-2')">← Back to Services</button>
+      </div>
+
+      <!-- Intro Text -->
+      <div class="intro-box" id="p3-intro-text">
+        <!-- Dynamic Intro Content -->
+      </div>
+
+      <!-- Service Feature Image (Fixed Aspect Frame) -->
+      <div class="service-img-wrap">
+        <img id="p3-image" src="" alt="Service detail picture">
+      </div>
+
+      <!-- Price & Quantity Controls -->
+      <div class="actions-row">
+        <button class="price-btn" id="p3-price-btn">Rs 20 each piece</button>
+        
+        <div class="basket-control-wrap" id="basket-control-wrap">
+          <!-- Dynamically populated button or counter -->
+        </div>
+      </div>
+
+      <!-- Measurement Box -->
+      <div class="measurement-box-wrap">
+        <label for="customer-measurements">kindly give your measurement.</label>
+        <textarea id="customer-measurements" placeholder="Enter your specific sizes, chest, waist, length, or fitting notes here..."></textarea>
+      </div>
+
+      <div style="margin-top: 24px; text-align: right;">
+        <button class="submit-btn" style="max-width: 220px;" onclick="proceedToPage4()">Confirm & Save →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= PAGE 4: JAIPUR LOCATION, TAILOR SELECTION & BILLING ================= -->
+  <div class="page" id="page-4">
+    <div class="container p4-container">
+      
+      <div class="p3-header">
+        <div>
+          <h2 style="color: var(--terracotta-dark); font-size: 1.8rem; margin-bottom: 4px;">Pickup & Delivery (Jaipur)</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">📍 Currently serving all major hubs in Jaipur, Rajasthan</p>
+        </div>
+        <button class="nav-back-btn" onclick="navigateToPage('page-3')">← Back</button>
+      </div>
+
+      <!-- Step 1: Location Inputs -->
+      <div class="p4-section">
+        <h3 class="section-heading">1. Select Locations in Jaipur</h3>
+        <div class="location-grid">
+          <div class="form-group">
+            <label for="pickup-location">Pickup Location (Rider Collection Point)</label>
+            <select id="pickup-location" onchange="updateLocationAndBill()">
+              <option value="Malviya Nagar">Malviya Nagar, Jaipur</option>
+              <option value="Mansarovar">Mansarovar, Jaipur</option>
+              <option value="C-Scheme">C-Scheme, Jaipur</option>
+              <option value="Raja Park">Raja Park, Jaipur</option>
+              <option value="Vaishali Nagar">Vaishali Nagar, Jaipur</option>
+              <option value="Jagatpura">Jagatpura, Jaipur</option>
+              <option value="Johri Bazaar">Johri Bazaar (Old City), Jaipur</option>
+              <option value="Tonk Road">Tonk Road, Jaipur</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="delivery-location">Delivery Location (Rider Drop Point)</label>
+            <select id="delivery-location" onchange="updateLocationAndBill()">
+              <option value="C-Scheme">C-Scheme, Jaipur</option>
+              <option value="Malviya Nagar">Malviya Nagar, Jaipur</option>
+              <option value="Mansarovar">Mansarovar, Jaipur</option>
+              <option value="Raja Park">Raja Park, Jaipur</option>
+              <option value="Vaishali Nagar">Vaishali Nagar, Jaipur</option>
+              <option value="Jagatpura">Jagatpura, Jaipur</option>
+              <option value="Johri Bazaar">Johri Bazaar (Old City), Jaipur</option>
+              <option value="Tonk Road">Tonk Road, Jaipur</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Tailor Selection -->
+      <div class="p4-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 class="section-heading" style="margin-bottom: 0;">2. Choose Nearby Tailor</h3>
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--terracotta); background: var(--terracotta-light); padding: 4px 10px; border-radius: 20px;">Rate: ₹5 / km</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Choose your preferred tailor from Jaipur based on ratings and proximity.</p>
+        
+        <div class="tailors-list" id="tailors-list">
+          <!-- Dynamically filled nearby tailors -->
+        </div>
+      </div>
+
+      <!-- Step 3: Detailed Bill Breakdown -->
+      <div class="p4-section bill-box">
+        <h3 class="section-heading" style="border-bottom: 1px dashed var(--border-color); padding-bottom: 10px;">3. Order & Delivery Bill</h3>
+        
+        <div class="bill-row">
+          <span>Selected Services Total (<span id="bill-item-count">0</span> pieces)</span>
+          <span class="bill-val" id="bill-items-rate">₹0</span>
+        </div>
+
+        <div class="bill-row">
+          <span>Pickup Rate (<span id="pickup-km">0</span> km @ ₹5/km)</span>
+          <span class="bill-val" id="bill-pickup-rate">₹0</span>
+        </div>
+
+        <div class="bill-row">
+          <span>Delivery Rate (<span id="delivery-km">0</span> km @ ₹5/km)</span>
+          <span class="bill-val" id="bill-delivery-rate">₹0</span>
+        </div>
+
+        <div class="bill-row total-row">
+          <span>Grand Total</span>
+          <span class="grand-price" id="bill-grand-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Place Order CTA -->
+      <div style="margin-top: 28px; text-align: center;">
+        <button class="submit-btn" style="font-size: 1.1rem; padding: 16px;" onclick="placeOrder()">Place Order Now 🛍️</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal-card">
+      <div style="font-size: 3rem; margin-bottom: 8px;">🎉</div>
+      <h2 style="color: var(--terracotta-dark); margin-bottom: 8px;">Order Placed Successfully!</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 16px;">
+        Your Jaipur rider has been assigned! They will pick up your item shortly and deliver it to your chosen tailor.
+      </p>
+      <div class="order-id-badge" id="modal-order-id">Order ID: #TF-JAIPUR-8921</div>
+      <button class="submit-btn" style="margin-top: 20px;" onclick="closeModalAndReset()">Done / Back to Catalog</button>
+    </div>
+  </div>
+
+  <style>
+    /* PAGE 4 & BILLING STYLES */
+    .p4-container { max-width: 850px; padding: 36px 40px; }
+    .p4-section { background: var(--cream); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 22px; }
+    .section-heading { font-size: 1.15rem; font-weight: 800; color: var(--terracotta-dark); margin-bottom: 14px; }
+    
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .location-grid { grid-template-columns: 1fr; } }
+
+    select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; background-color: var(--cream-card); color: var(--text-dark); outline: none; font-weight: 600; }
+    select:focus { border-color: var(--terracotta); }
+
+    .tailors-list { display: flex; flex-direction: column; gap: 12px; }
+    .tailor-card { background: var(--cream-card); border: 2px solid var(--border-color); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s ease; }
+    .tailor-card:hover { border-color: var(--terracotta); transform: translateY(-2px); }
+    .tailor-card.selected { border-color: var(--terracotta); background-color: var(--terracotta-light); box-shadow: 0 4px 12px rgba(200, 90, 50, 0.15); }
+
+    .tailor-info h4 { font-size: 1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+    .tailor-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .tailor-meta { text-align: right; }
+    .rating-badge { background-color: #E6F4EA; color: #137333; font-weight: 800; font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 4px; }
+    .dist-tag { font-size: 0.8rem; font-weight: 700; color: var(--terracotta-dark); }
+
+    .bill-box { background: #FFFFFF; border-top: 4px solid var(--terracotta); }
+    .bill-row { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 12px; }
+    .bill-val { font-weight: 700; color: var(--terracotta-dark); }
+    .total-row { border-top: 2px dashed var(--border-color); padding-top: 14px; margin-top: 10px; font-size: 1.2rem; font-weight: 800; }
+    .grand-price { color: var(--terracotta); font-size: 1.35rem; }
+
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-card { background: white; max-width: 440px; width: 100%; padding: 32px 24px; border-radius: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); border: 2px solid var(--border-color); }
+    .order-id-badge { background: var(--terracotta-light); color: var(--terracotta-dark); font-weight: 800; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; display: inline-block; }
+  </style>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Application State Variables
+    let currentServiceKey = null;
+    let itemQuantities = {};
+    let authMode = 'login';
+
+    // Page 1 Authentication & Tab Switching
+    function switchTab(tab) {
+      authMode = tab;
+      const loginTab = document.getElementById('login-tab');
+      const signupTab = document.getElementById('signup-tab');
+      const nameGroup = document.getElementById('name-group');
+      const submitBtn = document.getElementById('submit-btn');
+      const togglePrompt = document.getElementById('toggle-prompt');
+
+      if (tab === 'signup') {
+        loginTab.classList.remove('active');
+        signupTab.classList.add('active');
+        nameGroup.style.display = 'block';
+        submitBtn.textContent = 'Sign Up';
+        togglePrompt.innerHTML = 'Already have an account? <a onclick="switchTab(\'login\')">Log In</a>';
+      } else {
+        signupTab.classList.remove('active');
+        loginTab.classList.add('active');
+        nameGroup.style.display = 'none';
+        submitBtn.textContent = 'Log In';
+        togglePrompt.innerHTML = 'Don\'t have an account? <a onclick="switchTab(\'signup\')">Sign Up</a>';
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      // Successfully proceed to Catalog (Page 2)
+      navigateToPage('page-2');
+    }
+
+    // Database of Service Details with specific user requested images
+    const servicesData = {
+      'fitting-stitch': {
+        title: 'Fitting Stitch',
+        intro: 'any blouse or top or lower that needs to be stitched are done here ,, i.e Takkaa',
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 20 each piece',
+        unitPrice: 20
+      },
+      'hook-fitting': {
+        title: 'Hook Fitting',
+        intro: 'any hook required on your dress is done in this domain ..',
+        image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 20 each piece',
+        unitPrice: 20
+      },
+      'zipper-fitting': {
+        title: 'Zipper Fitting',
+        intro: 'adding zip on your lower or your blouse is done here',
+        image: 'https://images.unsplash.com/photo-1511105612320-2e62a04dd044?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 20 each piece',
+        unitPrice: 20
+      },
+      'blouse-stitching': {
+        title: 'Blouse Stitching',
+        intro: 'give me your measurements and i give you blouse ready as fast as possible',
+        image: 'https://images.unsplash.com/photo-1610030260338-0f43e691232d?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 250 each piece',
+        unitPrice: 250
+      },
+      'rajasthani-poshak': {
+        title: 'Rajasthani Poshak Kurti Stitching',
+        intro: 'beautiful rajasthani kurtis are stitched here',
+        image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 250 each piece',
+        unitPrice: 250
+      },
+      'waistline-adjustment': {
+        title: 'Waistline Adjustment',
+        intro: 'loose pants?? uh not anymore give me your waistline measure and get it fit within minutes',
+        image: 'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 50 each piece',
+        unitPrice: 50
+      },
+      'lower-adjustment': {
+        title: 'Lower / Pant Length Adjustment',
+        intro: 'too long pants?? not anymore get it into your lenght',
+        image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 50 each piece',
+        unitPrice: 50
+      },
+      'dry-cleaning': {
+        title: 'Dry Cleaning',
+        intro: 'cleaning of clothes i=with no harmful and safe liquid solvents',
+        image: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 100 each piece',
+        unitPrice: 100
+      },
+      'heavy-ironing': {
+        title: 'Heavy Ironing',
+        intro: 'your dress needs final touch upp and you got on the best place ,get your dress perfect with no crease and heavy ironing',
+        image: 'https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 100 each piece',
+        unitPrice: 100
+      },
+      'creasing': {
+        title: 'Creasing',
+        intro: 'crisp, clean creases for your trousers and shirts to keep you sharp and presentable',
+        image: 'https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&q=80&w=800',
+        price: 'Rs 100 each piece',
+        unitPrice: 100
+      }
+    };
+
+    // Jaipur Tailors Mock Database
+    const jaipurTailors = [
+      { id: 't1', name: 'Masterji Tailor Hub', area: 'Malviya Nagar', rating: '4.9 ★', reviews: 142, baseKm: 2.5 },
+      { id: 't2', name: 'Royal Threadcraft & Fitters', area: 'C-Scheme', rating: '4.8 ★', reviews: 210, baseKm: 4.0 },
+      { id: 't3', name: 'Pink City Express Stitching', area: 'Raja Park', rating: '4.7 ★', reviews: 98, baseKm: 1.8 },
+      { id: 't4', name: 'Shree Shyam Modern Tailors', area: 'Mansarovar', rating: '4.6 ★', reviews: 85, baseKm: 3.2 },
+      { id: 't5', name: 'Heritage Poshak & Tailoring', area: 'Johri Bazaar', rating: '4.9 ★', reviews: 310, baseKm: 5.2 }
+    ];
+
+    let selectedTailorId = 't1';
+
+    function proceedToPage4() {
+      // Ensure at least 1 piece is set for the current service if count is 0
+      if (currentServiceKey && (!itemQuantities[currentServiceKey] || itemQuantities[currentServiceKey] === 0)) {
+        itemQuantities[currentServiceKey] = 1;
+      }
+      renderTailorsList();
+      updateLocationAndBill();
+      navigateToPage('page-4');
+    }
+
+    function renderTailorsList() {
+      const listWrap = document.getElementById('tailors-list');
+      listWrap.innerHTML = jaipurTailors.map(tailor => `
+        <div class="tailor-card ${tailor.id === selectedTailorId ? 'selected' : ''}" onclick="selectTailor('${tailor.id}')">
+          <div class="tailor-info">
+            <h4>${tailor.name}</h4>
+            <p>📍 ${tailor.area}, Jaipur</p>
+          </div>
+          <div class="tailor-meta">
+            <span class="rating-badge">${tailor.rating} (${tailor.reviews})</span>
+            <div class="dist-tag">~${tailor.baseKm} km away</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectTailor(id) {
+      selectedTailorId = id;
+      renderTailorsList();
+      updateLocationAndBill();
+    }
+
+    function updateLocationAndBill() {
+      const tailor = jaipurTailors.find(t => t.id === selectedTailorId) || jaipurTailors[0];
+      
+      // Calculate distances dynamically based on selection
+      const pickupArea = document.getElementById('pickup-location').value;
+      const deliveryArea = document.getElementById('delivery-location').value;
+
+      // Dynamic distance multiplier for realism in Jaipur
+      let pickupKm = Math.abs(pickupArea.length - tailor.area.length) + tailor.baseKm;
+      let deliveryKm = Math.abs(deliveryArea.length - tailor.area.length) + tailor.baseKm + 0.5;
+
+      pickupKm = Math.min(Math.max(pickupKm, 1.5), 12.0);
+      deliveryKm = Math.min(Math.max(deliveryKm, 1.5), 15.0);
+
+      const pickupRate = Math.round(pickupKm * 5); // ₹5 per km
+      const deliveryRate = Math.round(deliveryKm * 5); // ₹5 per km
+
+      // Items calculation
+      let totalItems = 0;
+      let itemsCost = 0;
+
+      Object.keys(itemQuantities).forEach(key => {
+        const qty = itemQuantities[key];
+        if (qty > 0 && servicesData[key]) {
+          totalItems += qty;
+          itemsCost += qty * servicesData[key].unitPrice;
+        }
+      });
+
+      // Fallback if user cleared quantities
+      if (totalItems === 0 && currentServiceKey) {
+        totalItems = 1;
+        itemsCost = servicesData[currentServiceKey].unitPrice;
+      }
+
+      const grandTotal = itemsCost + pickupRate + deliveryRate;
+
+      // Update UI elements
+      document.getElementById('bill-item-count').textContent = totalItems;
+      document.getElementById('bill-items-rate').textContent = `₹${itemsCost}`;
+      document.getElementById('pickup-km').textContent = pickupKm.toFixed(1);
+      document.getElementById('bill-pickup-rate').textContent = `₹${pickupRate}`;
+      document.getElementById('delivery-km').textContent = deliveryKm.toFixed(1);
+      document.getElementById('bill-delivery-rate').textContent = `₹${deliveryRate}`;
+      document.getElementById('bill-grand-total').textContent = `₹${grandTotal}`;
+    }
+
+    function placeOrder() {
+      const randomOrder = 'TF-JPR-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('modal-order-id').textContent = `Order ID: #${randomOrder}`;
+      document.getElementById('order-modal').classList.add('active');
+    }
+
+    function closeModalAndReset() {
+      document.getElementById('order-modal').classList.remove('active');
+      itemQuantities = {};
+      navigateToPage('page-2');
+    }
+
+    function navigateToPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function openPage3(serviceKey) {
+      const data = servicesData[serviceKey];
+      if (!data) return;
+
+      currentServiceKey = serviceKey;
+      document.getElementById('p3-service-title').textContent = data.title;
+      document.getElementById('p3-intro-text').textContent = data.intro;
+      document.getElementById('p3-image').src = data.image;
+      document.getElementById('p3-price-btn').textContent = data.price;
+      document.getElementById('customer-measurements').value = '';
+
+      if (!itemQuantities[serviceKey]) {
+        itemQuantities[serviceKey] = 0;
+      }
+
+      renderBasketControls(serviceKey);
+      navigateToPage('page-3');
+    }
+
+    function renderBasketControls(key) {
+      const wrap = document.getElementById('basket-control-wrap');
+      const count = itemQuantities[key] || 0;
+
+      if (count === 0) {
+        wrap.innerHTML = `<button class="add-basket-btn" onclick="updateQuantity('${key}', 1)">add no. of pieces in basket +</button>`;
+      } else {
+        wrap.innerHTML = `
+          <div class="counter-btn-group">
+            <button class="counter-btn" onclick="updateQuantity('${key}', -1)">-</button>
+            <span class="counter-num">${count}</span>
+            <button class="counter-btn" onclick="updateQuantity('${key}', 1)">+</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateQuantity(key, change) {
+      const current = itemQuantities[key] || 0;
+      const updated = Math.max(0, current + change);
+      itemQuantities[key] = updated;
+      renderBasketControls(key);
+    }
+  </script>
+
+</body>
+</html>
